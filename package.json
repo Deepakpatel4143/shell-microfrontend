@@ -6,12 +6,12 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "concurrently \"npm run dev:shared-ui\" \"npm run dev:shell\"",
+    "dev": "concurrently \"pnpm run dev:shared-ui\" \"pnpm run dev:shell\"",
     "dev:shell": "vite",
-    "dev:shared-ui": "cd packages/shared-ui && npm run build -- --watch",
-    "dev:storybook": "cd packages/shared-ui && npm run storybook",
-    "build": "npm run build:shared-ui && npm run build:shell",
-    "build:shared-ui": "cd packages/shared-ui && npm run build",
+    "dev:shared-ui": "cd packages/shared-ui && pnpm run build -- --watch",
+    "dev:storybook": "cd packages/shared-ui && pnpm run storybook",
+    "build": "pnpm run build:shared-ui && pnpm run build:shell",
+    "build:shared-ui": "cd packages/shared-ui && pnpm run build",
     "build:shell": "tsc && vite build",
     "preview": "vite preview",
     "type-check": "tsc --noEmit",
