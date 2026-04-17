@@ -1,18 +1,34 @@
-import React from 'react'
-import { AppBar, Toolbar, Typography, Box, Container, IconButton } from '@mui/material'
-import { Menu as MenuIcon, AccountCircle, Brightness4, Brightness7 } from '@mui/icons-material'
-import { useGlobalStore } from '../stores/globalStore'
+import React from "react";
+import {
+  AppBar,
+  Toolbar,
+  Typography,
+  Box,
+  Container,
+  IconButton,
+  Button,
+} from "@mui/material";
+import {
+  Menu as MenuIcon,
+  AccountCircle,
+  Brightness4,
+  Brightness7,
+} from "@mui/icons-material";
+import { useNavigate } from "react-router-dom";
+import { useSharedStore } from "../stores/sharedStore";
+import { THEMES } from "../constants";
 
 interface LayoutProps {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 export const Layout: React.FC<LayoutProps> = ({ children }) => {
-  const { theme, setTheme, user } = useGlobalStore()
+  const navigate = useNavigate();
+  const { theme, toggleTheme, user } = useSharedStore();
 
-  const toggleTheme = () => {
-    setTheme(theme === 'light' ? 'dark' : 'light')
-  }
+  const handleDashboardClick = () => {
+    navigate("/dashboard");
+  };
 
   return (
     <Box sx={{ flexGrow: 1 }}>
@@ -27,15 +43,19 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           >
             <MenuIcon />
           </IconButton>
-          
+
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-            Microfrontend Shell
+            Main Application
           </Typography>
-          
+
+          <Button color="inherit" onClick={handleDashboardClick} sx={{ mr: 2 }}>
+            Dashboard
+          </Button>
+
           <IconButton color="inherit" onClick={toggleTheme}>
-            {theme === 'dark' ? <Brightness7 /> : <Brightness4 />}
+            {theme === THEMES.DARK ? <Brightness7 /> : <Brightness4 />}
           </IconButton>
-          
+
           <IconButton
             size="large"
             aria-label="account of current user"
@@ -45,10 +65,10 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           </IconButton>
         </Toolbar>
       </AppBar>
-      
+
       <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
         {children}
       </Container>
     </Box>
-  )
-}
+  );
+};

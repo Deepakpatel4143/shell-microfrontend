@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { Card } from '../components/Card'
 import { CardContent, Typography } from '@mui/material'
 
-const meta = {
+const meta: Meta<typeof Card> = {
   title: 'Components/Card',
   component: Card,
   parameters: {
@@ -19,7 +19,7 @@ const meta = {
       options: ['none', 'small', 'medium', 'large'],
     },
   },
-} satisfies Meta<typeof Card>
+}
 
 export default meta
 type Story = StoryObj<typeof meta>

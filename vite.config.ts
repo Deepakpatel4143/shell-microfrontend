@@ -6,11 +6,11 @@ export default defineConfig({
   plugins: [
     react(),
     federation({
-      name: 'shell',
+      name: 'main',
       remotes: {
-        profile: 'http://localhost:4002/assets/remoteEntry.js',
+        dashboard: 'http://localhost:4002/assets/remoteEntry.js',
       },
-      shared: ['react', 'react-dom', '@mui/material', '@emotion/react', '@emotion/styled', 'zustand']
+      shared: ['react', 'react-dom']
     })
   ],
   build: {

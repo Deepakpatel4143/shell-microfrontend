@@ -9,55 +9,63 @@ export interface ButtonProps extends Omit<MuiButtonProps, 'variant'> {
   fullWidth?: boolean
 }
 
-const StyledButton = styled(MuiButton)<ButtonProps>(({ theme, variant }) => ({
-  borderRadius: 8,
-  textTransform: 'none',
-  fontWeight: 500,
-  padding: '8px 16px',
-  minHeight: 40,
+interface StyledButtonProps {
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'text'
+}
+
+const StyledButton = styled(MuiButton)<StyledButtonProps>(({ theme, variant }) => {
+  const buttonVariant = variant as 'primary' | 'secondary' | 'outline' | 'ghost' | 'text'
   
-  ...(variant === 'primary' && {
-    backgroundColor: theme.palette.primary.main,
-    color: theme.palette.primary.contrastText,
-    '&:hover': {
-      backgroundColor: theme.palette.primary.dark,
-    },
-  }),
-  
-  ...(variant === 'secondary' && {
-    backgroundColor: theme.palette.secondary.main,
-    color: theme.palette.secondary.contrastText,
-    '&:hover': {
-      backgroundColor: theme.palette.secondary.dark,
-    },
-  }),
-  
-  ...(variant === 'outline' && {
-    backgroundColor: 'transparent',
-    color: theme.palette.primary.main,
-    border: `1px solid ${theme.palette.primary.main}`,
-    '&:hover': {
+  return {
+    borderRadius: 8,
+    textTransform: 'none',
+    fontWeight: 500,
+    padding: '8px 16px',
+    minHeight: 40,
+    
+    ...(buttonVariant === 'primary' && {
       backgroundColor: theme.palette.primary.main,
       color: theme.palette.primary.contrastText,
-    },
-  }),
-  
-  ...(variant === 'ghost' && {
-    backgroundColor: 'transparent',
-    color: theme.palette.text.primary,
-    '&:hover': {
-      backgroundColor: theme.palette.action.hover,
-    },
-  }),
-  
-  ...(variant === 'text' && {
-    backgroundColor: 'transparent',
-    color: theme.palette.primary.main,
-    '&:hover': {
-      backgroundColor: theme.palette.action.hover,
-    },
-  }),
-}))
+      '&:hover': {
+        backgroundColor: theme.palette.primary.dark,
+      },
+    }),
+    
+    ...(buttonVariant === 'secondary' && {
+      backgroundColor: theme.palette.secondary.main,
+      color: theme.palette.secondary.contrastText,
+      '&:hover': {
+        backgroundColor: theme.palette.secondary.dark,
+      },
+    }),
+    
+    ...(buttonVariant === 'outline' && {
+      backgroundColor: 'transparent',
+      color: theme.palette.primary.main,
+      border: `1px solid ${theme.palette.primary.main}`,
+      '&:hover': {
+        backgroundColor: theme.palette.primary.main,
+        color: theme.palette.primary.contrastText,
+      },
+    }),
+    
+    ...(buttonVariant === 'ghost' && {
+      backgroundColor: 'transparent',
+      color: theme.palette.text.primary,
+      '&:hover': {
+        backgroundColor: theme.palette.action.hover,
+      },
+    }),
+    
+    ...(buttonVariant === 'text' && {
+      backgroundColor: 'transparent',
+      color: theme.palette.primary.main,
+      '&:hover': {
+        backgroundColor: theme.palette.action.hover,
+      },
+    }),
+  }
+})
 
 export const Button: React.FC<ButtonProps> = ({ 
   variant = 'primary',
@@ -88,7 +96,7 @@ export const Button: React.FC<ButtonProps> = ({
 
   return (
     <StyledButton
-      variant={muiVariant}
+      variant={muiVariant as any}
       disabled={disabled}
       {...props}
     >

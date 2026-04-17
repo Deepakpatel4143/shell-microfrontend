@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { Input } from '../components/Input'
 import { Search, Email } from '@mui/icons-material'
 
-const meta = {
+const meta: Meta<typeof Input> = {
   title: 'Components/Input',
   component: Input,
   parameters: {
@@ -34,7 +34,7 @@ const meta = {
       control: { type: 'boolean' },
     },
   },
-} satisfies Meta<typeof Input>
+}
 
 export default meta
 type Story = StoryObj<typeof meta>

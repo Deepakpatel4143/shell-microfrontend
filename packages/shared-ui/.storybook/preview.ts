@@ -1,4 +1,5 @@
 import type { Preview } from '@storybook/react'
+import React from 'react'
 import { ThemeProvider, CssBaseline } from '@mui/material'
 import { lightTheme, darkTheme } from '../src/theme'
 
@@ -29,11 +30,11 @@ const preview: Preview = {
     (Story, context) => {
       const theme = context.globals.theme === 'dark' ? darkTheme : lightTheme
       
-      return (
-        <ThemeProvider theme={theme}>
-          <CssBaseline />
-          <Story />
-        </ThemeProvider>
+      return React.createElement(
+        ThemeProvider,
+        { theme },
+        React.createElement(CssBaseline),
+        React.createElement(Story)
       )
     },
   ],

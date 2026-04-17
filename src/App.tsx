@@ -1,10 +1,11 @@
-import React, { Suspense } from 'react'
+import React, { Suspense, useEffect } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { ThemeProvider, createTheme, CssBaseline, CircularProgress, Box } from '@mui/material'
 import { Layout } from './components/Layout'
-import { useGlobalStore } from './stores/globalStore'
+import { useSharedStore } from './stores/sharedStore'
+import { THEMES } from './constants'
 
-const ProfileApp = React.lazy(() => import('profile/App'))
+const DashboardApp = React.lazy(() => import('dashboard/App'))
 
 const theme = createTheme({
   palette: {
@@ -19,10 +20,21 @@ const darkTheme = createTheme({
 })
 
 function App() {
-  const { theme: currentTheme } = useGlobalStore()
+  const { theme: currentTheme, user, setUser } = useSharedStore()
+
+  // Initialize data sharing on app load
+  useEffect(() => {
+    // Emit initial user data to dashboard app when it mounts
+    if (user) {
+      setTimeout(() => {
+        // Use timeout to ensure dashboard app has initialized
+        setUser(user)
+      }, 1000)
+    }
+  }, [user, setUser])
 
   return (
-    <ThemeProvider theme={currentTheme === 'dark' ? darkTheme : theme}>
+    <ThemeProvider theme={currentTheme === THEMES.DARK ? darkTheme : theme}>
       <CssBaseline />
       <Router>
         <Layout>
@@ -32,19 +44,19 @@ function App() {
               element={
                 <Box sx={{ textAlign: 'center', py: 4 }}>
                   <h1>Welcome to Microfrontend Architecture</h1>
-                  <p>This is the Shell application that orchestrates all microfrontends.</p>
+                  <p>This is the Main Application that orchestrates all microfrontends.</p>
                 </Box>
               } 
             />
             <Route 
-              path="/profile/*" 
+              path="/dashboard/*" 
               element={
                 <Suspense fallback={
                   <Box display="flex" justifyContent="center" p={4}>
                     <CircularProgress />
                   </Box>
                 }>
-                  <ProfileApp />
+                  <DashboardApp />
                 </Suspense>
               } 
             />
